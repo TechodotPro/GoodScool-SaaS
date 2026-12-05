@@ -1,0 +1,327 @@
+{
+  "ranAt": "2026-12-05T13:29:46.338Z",
+  "passed": 73,
+  "failed": 0,
+  "results": [
+    {
+      "name": "[desktop] landing renders hero",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] first Tab reaches skip link",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] role box shows preview opportunities",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] no horizontal overflow: landing",
+      "status": "pass",
+      "detail": "1280 > 1280"
+    },
+    {
+      "name": "[desktop] interview opens",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] interview is adaptive (asked a per-task deep dive)",
+      "status": "pass",
+      "detail": "What do you do for work? | In a sentence, what does your business or team do? | Which of these take real time or cause friction? | Writing client proposals and quotes | Reviewing project scope and change requests | Client updates and difficult emails | Which tools do you work in? | Which AI do you use today? | What frustrates you most about AI today? | Any rules the AI must always follow? | How should your AI write for you?"
+    },
+    {
+      "name": "[desktop] no horizontal overflow: interview-consent",
+      "status": "pass",
+      "detail": "1280 > 1280"
+    },
+    {
+      "name": "[desktop] opportunity map shows ranked opportunities",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] no horizontal overflow: opportunities",
+      "status": "pass",
+      "detail": "1280 > 1280"
+    },
+    {
+      "name": "[desktop] profile separates assumed/inferred for confirmation",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] capability labelled as template demo, not live AI",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] no horizontal overflow: capability",
+      "status": "pass",
+      "detail": "1280 > 1280"
+    },
+    {
+      "name": "[desktop] free plan blocks a 2nd capability with upgrade prompt",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] capability activates",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] edit creates version 2",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] version history lists 2 versions",
+      "status": "pass",
+      "detail": "2"
+    },
+    {
+      "name": "[desktop] skill download is a real zip",
+      "status": "pass",
+      "detail": "client-proposal-preparation.zip PK"
+    },
+    {
+      "name": "[desktop] report card starts as NOT EVALUATED",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] simulated results are labelled SIMULATED",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] pasted output is scored and labelled user-reported",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] live run is clearly blocked without a key",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] no horizontal overflow: report-card",
+      "status": "pass",
+      "detail": "1280 > 1280"
+    },
+    {
+      "name": "[desktop] feedback becomes a proposal with a visible diff",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] applying feedback is gated on the free plan",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] billing is labelled simulated",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] approved feedback creates a new version (v3)",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] remote + real-Claude milestones are BLOCKED",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] token is created and shown once",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] no horizontal overflow: connect",
+      "status": "pass",
+      "detail": "1280 > 1280"
+    },
+    {
+      "name": "[desktop] share preview excludes details and creates a local link",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] share page shows no profile details",
+      "status": "pass"
+    },
+    {
+      "name": "[desktop] funnel counts the real journey",
+      "status": "pass",
+      "detail": "Assessment started A new workspace was created from the landing page. 8 users Interview completed A user finished the discovery interview and accepted the data summary. 4 users Opportunity map viewed A user opened their opportunity map. 4 users Capability generated A user generated at least one capability. 4 users Capability exported A user downloaded a skill, pack or plugin. 4 users Capability ac"
+    },
+    {
+      "name": "[desktop] landscaping demo yields different opportunities from the agency",
+      "status": "pass",
+      "detail": "Customer message replies"
+    },
+    {
+      "name": "[desktop] no console or page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[mobile] landing renders hero",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] first Tab reaches skip link",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] role box shows preview opportunities",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] no horizontal overflow: landing",
+      "status": "pass",
+      "detail": "390 > 390"
+    },
+    {
+      "name": "[mobile] interview opens",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] interview is adaptive (asked a per-task deep dive)",
+      "status": "pass",
+      "detail": "What do you do for work? | In a sentence, what does your business or team do? | Which of these take real time or cause friction? | Writing client proposals and quotes | Reviewing project scope and change requests | Client updates and difficult emails | Which tools do you work in? | Which AI do you use today? | What frustrates you most about AI today? | Any rules the AI must always follow? | How should your AI write for you?"
+    },
+    {
+      "name": "[mobile] no horizontal overflow: interview-consent",
+      "status": "pass",
+      "detail": "390 > 390"
+    },
+    {
+      "name": "[mobile] opportunity map shows ranked opportunities",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] no horizontal overflow: opportunities",
+      "status": "pass",
+      "detail": "390 > 390"
+    },
+    {
+      "name": "[mobile] profile separates assumed/inferred for confirmation",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] capability labelled as template demo, not live AI",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] no horizontal overflow: capability",
+      "status": "pass",
+      "detail": "390 > 390"
+    },
+    {
+      "name": "[mobile] free plan blocks a 2nd capability with upgrade prompt",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] capability activates",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] edit creates version 2",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] version history lists 2 versions",
+      "status": "pass",
+      "detail": "2"
+    },
+    {
+      "name": "[mobile] skill download is a real zip",
+      "status": "pass",
+      "detail": "client-proposal-preparation.zip PK"
+    },
+    {
+      "name": "[mobile] report card starts as NOT EVALUATED",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] simulated results are labelled SIMULATED",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] pasted output is scored and labelled user-reported",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] live run is clearly blocked without a key",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] no horizontal overflow: report-card",
+      "status": "pass",
+      "detail": "390 > 390"
+    },
+    {
+      "name": "[mobile] feedback becomes a proposal with a visible diff",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] applying feedback is gated on the free plan",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] billing is labelled simulated",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] approved feedback creates a new version (v3)",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] remote + real-Claude milestones are BLOCKED",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] token is created and shown once",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] no horizontal overflow: connect",
+      "status": "pass",
+      "detail": "390 > 390"
+    },
+    {
+      "name": "[mobile] share preview excludes details and creates a local link",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] share page shows no profile details",
+      "status": "pass"
+    },
+    {
+      "name": "[mobile] funnel counts the real journey",
+      "status": "pass",
+      "detail": "Assessment started A new workspace was created from the landing page. 10 users Interview completed A user finished the discovery interview and accepted the data summary. 5 users Opportunity map viewed A user opened their opportunity map. 5 users Capability generated A user generated at least one capability. 5 users Capability exported A user downloaded a skill, pack or plugin. 5 users Capability a"
+    },
+    {
+      "name": "[mobile] landscaping demo yields different opportunities from the agency",
+      "status": "pass",
+      "detail": "Customer message replies"
+    },
+    {
+      "name": "[mobile] no console or page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[mcp] tools listed over the running server",
+      "status": "pass",
+      "detail": "check_output,get_capability,get_professional_profile,list_capabilities,submit_feedback"
+    },
+    {
+      "name": "[mcp] token created in the UI sees the capability activated in the UI",
+      "status": "pass",
+      "detail": "{\"capabilities\":[{\"id\":\"cap_07eec4886687\",\"slug\":\"client-proposal-preparation\",\"name\":\"Client proposal preparation\",\"description\":\"Prepare a client proposal draft from discovery notes using the owner'"
+    },
+    {
+      "name": "[mcp] get_capability returns the user-edited step title",
+      "status": "pass"
+    },
+    {
+      "name": "[mcp] read-only token cannot submit feedback",
+      "status": "pass",
+      "detail": "{\"content\":[{\"type\":\"text\",\"text\":\"This connection token does not allow writing feedback. The user can create a token with the feedback:write scope.\"}],\"isError\":true}"
+    },
+    {
+      "name": "[mcp] unknown token is rejected with 401",
+      "status": "pass",
+      "detail": "401"
+    }
+  ]
+}

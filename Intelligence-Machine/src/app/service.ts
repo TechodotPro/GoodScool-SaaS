@@ -11,7 +11,7 @@ import { ADAPTERS, adapterFor, checkSkillZipStructure, renderSkillMd, type Artif
 import { applyOps, describeOps, proposeFromFeedback } from "../engine/feedback.js";
 import { AnthropicGenerator, TemplateGenerator, generateCapability } from "../engine/generator.js";
 import { applyAnswer, finalizeProfile, nextStep, FREQUENCIES, HOURS, TONES, FORMATS, LENGTHS } from "../engine/interview.js";
-import { catalogTask, CATALOG } from "../engine/library.js";
+import { catalogFor, catalogTask, CATALOG, detectArchetype } from "../engine/library.js";
 import { discoverOpportunities, monthlyHours } from "../engine/opportunities.js";
 import { addStatement, blankProfile, newId, nowIso, renderContext, stalenessOf } from "../engine/profile.js";
 import { SCENARIOS, scenarioById } from "../engine/scenarios.js";
@@ -507,6 +507,14 @@ export class Service {
     return null;
   }
   auditLog(userId: string) { return this.store.listAudit(userId); }
+  /** Public, stateless, nothing stored: typical responsibilities for a role type. Generic by design; not personalised. */
+  rolePreview(role: string) {
+    const r = role.trim().slice(0, 120);
+    if (r.length < 3) return { archetype: null, items: [] as { title: string; blurb: string }[], note: "" };
+    const arch = detectArchetype(r, "", "");
+    const items = catalogFor(arch).slice(0, 4).map((t) => ({ title: t.title, blurb: t.blurb }));
+    return { archetype: arch, items, note: arch === "general" ? "We do not have a specialised catalogue for this role yet, so these are generic. The interview adds your own responsibilities." : "Typical responsibilities for this kind of role. The real interview asks about yours." };
+  }
   meta() { return { catalog: CATALOG.length, frequencies: FREQUENCIES, hours: HOURS, tones: TONES, formats: FORMATS, lengths: LENGTHS, generation: this.generationModes(), baseUrl: this.config.baseUrl, conditions: CONDITIONS }; }
 }
 void renderSkillMd; void catalogTask; void monthlyHours; void CapabilitySchema; void SCENARIOS;

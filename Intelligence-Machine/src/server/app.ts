@@ -21,7 +21,7 @@ export function createApp(svc: Service, opts: { staticRoot?: string } = {}) {
     c.header("X-Content-Type-Options", "nosniff");
     c.header("Referrer-Policy", "no-referrer");
     c.header("X-Frame-Options", "DENY");
-    if (prod) c.header("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'");
+    if (prod) c.header("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; frame-ancestors 'none'");
   });
   app.use("/api/*", bodyLimit({ maxSize: 512 * 1024, onError: (c) => c.json({ error: { code: "TOO_LARGE", message: "Request too large" } }, 413) }));
   // State-changing API calls must be JSON: blocks cross-site form posts (cookie is also SameSite=Lax).
@@ -63,6 +63,7 @@ export function createApp(svc: Service, opts: { staticRoot?: string } = {}) {
     if (cur && cur.kind === "user") return c.json({ user: publicUser(cur) });
     return startSession(c, svc.createWorkspace(typeof b.ref === "string" ? b.ref.slice(0, 40) : null));
   });
+  app.get("/api/preview", (c) => c.json(svc.rolePreview(c.req.query("role") ?? "")));
   app.get("/api/share/:id", (c) => c.json(svc.viewShare(c.req.param("id"), sessionUser(c))));
 
   // ---------------------------------------------------------------- authenticated
