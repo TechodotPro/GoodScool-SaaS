@@ -11,6 +11,8 @@ npm run build        # typecheck + production web build into dist/
 npm start            # production server on 127.0.0.1:8787 (serves dist/)
 npm test             # vitest: engine, API, MCP (real client), stdio
 npm run test:e2e     # Playwright journey + screenshots. Needs `npm run build` first
+npm run test:a11y    # accessibility smoke
+npm run test:axe     # axe-core scan, needs build first
 npm run seed         # create the two demo workspaces in data/aptly.db
 npm run mcp:stdio    # MCP over stdio. Needs APTLY_TOKEN
 npm run zip          # clean source ZIP from git-tracked files

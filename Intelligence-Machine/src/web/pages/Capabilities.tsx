@@ -33,12 +33,12 @@ export function CapabilitiesPage() {
         <p>Everything your AI has been taught about your work. Draft and disabled capabilities are never visible to a connected AI.</p>
       </PageHead>
       {caps.length === 0 ? (
-        <div className="empty"><h3>No capabilities yet</h3><p>Pick an opportunity and generate your first capability.</p><Link to="/app/opportunities" className="btn primary">Open the opportunity map</Link></div>
+        <div className="empty"><h2 className="h3s">No capabilities yet</h2><p>Pick an opportunity and generate your first capability.</p><Link to="/app/opportunities" className="btn primary">Open the opportunity map</Link></div>
       ) : (
         <div className="grid two">
           {caps.map((c) => (
             <article key={c.id} className="card stack">
-              <div className="row between"><h3 style={{ margin: 0 }}><Link to={`/app/capabilities/${c.id}`}>{c.name}</Link></h3>{statusBadge(c.status)}</div>
+              <div className="row between"><h2 className="h3s" style={{ margin: 0 }}><Link to={`/app/capabilities/${c.id}`}>{c.name}</Link></h2>{statusBadge(c.status)}</div>
               <p className="muted small" style={{ margin: 0 }}>{c.useCase}</p>
               <div className="row">{genBadge(c)}{reviewBadge(c)}<Badge kind="none">v{c.version}</Badge>
                 {c.staleness.stale && <Badge kind="warn" title="Your profile changed since this was built">may be out of date</Badge>}
@@ -112,7 +112,7 @@ function Overview({ view }: { view: CapView }) {
   return (
     <div className="stack-lg">
       <section className="card">
-        <h3>What it does</h3>
+        <h2 className="h3s">What it does</h2>
         <p>{c.description}</p>
         <dl className="kv">
           <dt>Use case</dt><dd>{c.useCase}</dd>
@@ -121,21 +121,21 @@ function Overview({ view }: { view: CapView }) {
         </dl>
       </section>
       <div className="grid two">
-        <section className="card"><h3>Use it when</h3><List items={c.invocation.whenToUse} /><h4 style={{ marginTop: 14 }}>Do not use it when</h4><List items={c.invocation.whenNotToUse} /></section>
-        <section className="card"><h3>What you give it</h3>{c.inputs.map((i) => <p key={i.name} className="small" style={{ marginBottom: 6 }}><b>{i.name}</b>{i.required ? "" : " (optional)"}: {i.description}</p>)}</section>
+        <section className="card"><h2 className="h3s">Use it when</h2><List items={c.invocation.whenToUse} /><h3 className="h4s" style={{ marginTop: 14 }}>Do not use it when</h3><List items={c.invocation.whenNotToUse} /></section>
+        <section className="card"><h2 className="h3s">What you give it</h2>{c.inputs.map((i) => <p key={i.name} className="small" style={{ marginBottom: 6 }}><b>{i.name}</b>{i.required ? "" : " (optional)"}: {i.description}</p>)}</section>
       </div>
-      <section className="card"><h3>Workflow</h3>
+      <section className="card"><h2 className="h3s">Workflow</h2>
         <ol className="wf">{c.workflow.map((s) => <li key={s.id}><div><b>{s.title}</b>{s.checkpoint && <> <Badge kind="user">pauses for you</Badge></>}<div className="small" style={{ marginTop: 4, whiteSpace: "pre-wrap" }}>{s.instruction}</div></div></li>)}</ol>
       </section>
       <div className="grid two">
-        <section className="card"><h3>Quality standards</h3><List items={c.qualityStandards} /></section>
-        <section className="card"><h3>Safety boundaries</h3><List items={c.safetyBoundaries} /></section>
+        <section className="card"><h2 className="h3s">Quality standards</h2><List items={c.qualityStandards} /></section>
+        <section className="card"><h2 className="h3s">Safety boundaries</h2><List items={c.safetyBoundaries} /></section>
       </div>
-      <section className="card"><h3>Edge cases</h3>{c.edgeCases.map((e, k) => <p key={k} className="small"><b>{e.situation}</b><br />{e.handling}</p>)}</section>
-      {c.customNotes.length > 0 && <section className="card"><h3>Your corrections</h3><List items={c.customNotes} /></section>}
-      <section className="card"><h3>Output format</h3><p className="small">{c.outputFormat.description}</p>{c.outputFormat.sections.map((s) => <p key={s.heading} className="small" style={{ marginBottom: 4 }}><b>{s.heading}</b>: {s.guidance}</p>)}</section>
-      {c.examples.length > 0 && <section className="card"><h3>Worked example <Badge kind="none">synthetic</Badge></h3>{c.examples.map((e) => <div key={e.title}><h4>{e.title}</h4><p className="small"><b>Input:</b> {e.input}</p><pre><code>{e.output}</code></pre></div>)}</section>}
-      <section className="card"><h3>Validation</h3>
+      <section className="card"><h2 className="h3s">Edge cases</h2>{c.edgeCases.map((e, k) => <p key={k} className="small"><b>{e.situation}</b><br />{e.handling}</p>)}</section>
+      {c.customNotes.length > 0 && <section className="card"><h2 className="h3s">Your corrections</h2><List items={c.customNotes} /></section>}
+      <section className="card"><h2 className="h3s">Output format</h2><p className="small">{c.outputFormat.description}</p>{c.outputFormat.sections.map((s) => <p key={s.heading} className="small" style={{ marginBottom: 4 }}><b>{s.heading}</b>: {s.guidance}</p>)}</section>
+      {c.examples.length > 0 && <section className="card"><h2 className="h3s">Worked example <Badge kind="none">synthetic</Badge></h2>{c.examples.map((e) => <div key={e.title}><h3 className="h4s">{e.title}</h3><p className="small"><b>Input:</b> {e.input}</p><pre tabIndex={0}><code>{e.output}</code></pre></div>)}</section>}
+      <section className="card"><h2 className="h3s">Validation</h2>
         {validation.ok ? <p><Badge kind="ok">passed</Badge> No blocking issues.</p> : <p><Badge kind="bad">blocked</Badge> This cannot be activated or exported until the errors are fixed.</p>}
         {[...validation.errors, ...validation.warnings].map((f, k) => <div key={k} className={`issue ${f.level === "error" ? "error" : "warning"}`}><b>{f.level === "error" ? "Error" : "Warning"}</b> ({f.code}): {f.message}</div>)}
         <p className="muted small" style={{ marginTop: 10, marginBottom: 0 }}>This is a deterministic structural and safety check. It does not prove the capability produces good work. See the report card for evidence.</p>
@@ -148,7 +148,7 @@ function ContextTab({ view }: { view: CapView }) {
   return (
     <div className="stack-lg">
       <div className="callout ok">These are the profile items this capability reads. They are rendered from your current profile each time you export, so editing your profile updates them. Unconfirmed assumptions and items you marked unshareable never appear here.</div>
-      <pre style={{ whiteSpace: "pre-wrap" }}><code>{view.context}</code></pre>
+      <pre tabIndex={0} style={{ whiteSpace: "pre-wrap" }}><code>{view.context}</code></pre>
       <p className="muted small">Built from {view.capability.provenance.sources.length} profile items: {view.capability.provenance.sources.map((s) => s.ref).join(", ")}.</p>
     </div>
   );
@@ -181,7 +181,7 @@ function EditTab({ view, onSaved }: { view: CapView; onSaved: (v: CapView) => vo
       <Field label="Description" hint="This is what the AI reads to decide when to use the skill. Keep it under 200 characters and say when it applies."><textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} maxLength={1024} /></Field>
       <div className="small muted" style={{ marginTop: -12 }}>{description.length} characters {description.length > 200 && <b style={{ color: "var(--amber-ink)" }}>(over 200: it will be shortened in the exported skill header)</b>}</div>
       <section>
-        <h3>Workflow steps</h3>
+        <h2 className="h3s">Workflow steps</h2>
         <ol className="wf">
           {workflow.map((s, i) => (
             <li key={s.id}><div className="stack">
@@ -210,7 +210,7 @@ function EditTab({ view, onSaved }: { view: CapView; onSaved: (v: CapView) => vo
 function StringList({ title, items, onChange, note }: { title: string; items: string[]; onChange: (v: string[]) => void; note?: string }) {
   return (
     <section>
-      <h3>{title}</h3>
+      <h2 className="h3s">{title}</h2>
       {note && <p className="muted small">{note}</p>}
       <div className="stack">
         {items.map((t, i) => (

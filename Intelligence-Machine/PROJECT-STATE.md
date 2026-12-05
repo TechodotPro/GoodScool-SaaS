@@ -31,7 +31,7 @@ A working prototype of the full loop exists and is tested: interview, profile, o
 | Billing | DEMONSTRATION MODE | Simulated and labelled |
 | Share preview and funnel | IMPLEMENTED | Local only; nothing published |
 | Data export and delete | FULLY VERIFIED | |
-| Web UI | IMPLEMENTED | Browser journey on desktop and phone, accessibility smoke. Not a full audit. |
+| Web UI | IMPLEMENTED | Browser journey on desktop and phone, accessibility smoke, axe-core scan with 0 violations (automated rules only). No screen-reader testing. |
 | ChatGPT and Gemini integration | PLANNED | Export text only |
 | Public deployment | BLOCKED | Not approved |
 | Real accounts and login | PLANNED | |

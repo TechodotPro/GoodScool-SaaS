@@ -42,7 +42,7 @@ export function OpportunitiesPage() {
       </PageHead>
 
       <section className="card" aria-labelledby="mode-h">
-        <h3 id="mode-h">How capabilities are generated</h3>
+        <h2 id="mode-h" className="h3s">How capabilities are generated</h2>
         <div className="stack">
           <label className="check"><input type="radio" name="mode" checked={mode === "template-demo"} onChange={() => setMode("template-demo")} /><span><b>Demonstration mode</b> <Badge kind="warn">template-based</Badge><br /><span className="muted small">{modes["template-demo"].label}. Fills a proven pattern with your facts. No AI model is called.</span></span></label>
           <label className="check"><input type="radio" name="mode" checked={mode === "llm"} disabled={!modes.llm.available} onChange={() => setMode("llm")} /><span><b>Live model</b> <Badge kind={modes.llm.available ? "real" : "none"}>{modes.llm.available ? "configured" : "not configured"}</Badge><br /><span className="muted small">{modes.llm.label}. Uses a paid API, so it only runs with a key you add.</span></span></label>

@@ -11,7 +11,7 @@ export function SharePage({ id }: { id: string }) {
   const start = () => run(async () => { await api.post("/session", { ref: id }); await refresh(); go("/app/interview"); });
   return (
     <>
-      <div className="banner" role="note"><b>Prototype.</b> This is a local share preview.</div>
+      <aside className="banner" aria-label="Prototype notice"><b>Prototype.</b> This is a local share preview.</aside>
       <header className="topbar"><div className="wrap inner"><Link to="/" className="brand"><Logo /> Aptly</Link></div></header>
       <main id="main" tabIndex={-1}>
         <div className="wrap narrow">

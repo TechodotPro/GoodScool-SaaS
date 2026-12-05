@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-05T13:37:27.168Z",
+  "ranAt": "2026-12-05T14:34:42.830Z",
   "passed": 73,
   "failed": 0,
   "results": [
@@ -139,7 +139,7 @@
     {
       "name": "[desktop] funnel counts the real journey",
       "status": "pass",
-      "detail": "Assessment started A new workspace was created from the landing page. 6 users Interview completed A user finished the discovery interview and accepted the data summary. 3 users Opportunity map viewed A user opened their opportunity map. 3 users Capability generated A user generated at least one capability. 3 users Capability exported A user downloaded a skill, pack or plugin. 3 users Capability ac"
+      "detail": "Assessment started A new workspace was created from the landing page. 3 users Interview completed A user finished the discovery interview and accepted the data summary. 2 users Opportunity map viewed A user opened their opportunity map. 2 users Capability generated A user generated at least one capability. 2 users Capability exported A user downloaded a skill, pack or plugin. 1 users Capability ac"
     },
     {
       "name": "[desktop] landscaping demo yields different opportunities from the agency",
@@ -287,7 +287,7 @@
     {
       "name": "[mobile] funnel counts the real journey",
       "status": "pass",
-      "detail": "Assessment started A new workspace was created from the landing page. 8 users Interview completed A user finished the discovery interview and accepted the data summary. 4 users Opportunity map viewed A user opened their opportunity map. 4 users Capability generated A user generated at least one capability. 4 users Capability exported A user downloaded a skill, pack or plugin. 4 users Capability ac"
+      "detail": "Assessment started A new workspace was created from the landing page. 5 users Interview completed A user finished the discovery interview and accepted the data summary. 3 users Opportunity map viewed A user opened their opportunity map. 3 users Capability generated A user generated at least one capability. 3 users Capability exported A user downloaded a skill, pack or plugin. 2 users Capability ac"
     },
     {
       "name": "[mobile] landscaping demo yields different opportunities from the agency",
@@ -307,7 +307,7 @@
     {
       "name": "[mcp] token created in the UI sees the capability activated in the UI",
       "status": "pass",
-      "detail": "{\"capabilities\":[{\"id\":\"cap_3a5c7b5ccb7e\",\"slug\":\"client-proposal-preparation\",\"name\":\"Client proposal preparation\",\"description\":\"Prepare a client proposal draft from discovery notes using the owner'"
+      "detail": "{\"capabilities\":[{\"id\":\"cap_bbd59e9fa724\",\"slug\":\"client-proposal-preparation\",\"name\":\"Client proposal preparation\",\"description\":\"Prepare a client proposal draft from discovery notes using the owner'"
     },
     {
       "name": "[mcp] get_capability returns the user-edited step title",

@@ -44,7 +44,7 @@ export function Shell({ path, query }: { path: string; query: string }) {
 
   return (
     <>
-      <div className="banner" role="note"><b>Prototype.</b> Synthetic demo data. Billing is simulated. Nothing here is a live Claude integration yet.</div>
+      <aside className="banner" aria-label="Prototype notice"><b>Prototype.</b> Synthetic demo data. Billing is simulated. Nothing here is a live Claude integration yet.</aside>
       <header className="topbar">
         <div className="wrap inner">
           <Link to="/" className="brand"><Logo /> Aptly</Link>

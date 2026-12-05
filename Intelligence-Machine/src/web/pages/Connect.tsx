@@ -35,7 +35,7 @@ export function ConnectPage() {
       </PageHead>
 
       <section className="card" aria-labelledby="ms-h">
-        <h3 id="ms-h">Connection status, stated plainly</h3>
+        <h2 id="ms-h" className="h3s">Connection status, stated plainly</h2>
         <div className="stack">
           {data.milestones.map((m) => (
             <div key={m.id} className="row" style={{ alignItems: "flex-start", flexWrap: "nowrap" }}>
@@ -81,7 +81,7 @@ export function ConnectPage() {
           </>
         )}
         {data.tokens.length > 0 && (
-          <div className="tablewrap"><table className="cmp"><thead><tr><th>Name</th><th>Scopes</th><th>Created</th><th>Last used</th><th></th></tr></thead>
+          <div className="tablewrap" tabIndex={0} role="region" aria-label="Table (scrolls sideways on small screens)"><table className="cmp"><thead><tr><th>Name</th><th>Scopes</th><th>Created</th><th>Last used</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>{data.tokens.map((t) => (
               <tr key={t.id}><td>{t.name}</td><td>{t.scopes.join(", ")}</td><td>{when(t.createdAt)}</td><td>{t.lastUsedAt ? when(t.lastUsedAt) : "never"}</td>
                 <td>{t.revokedAt ? <Badge kind="none">revoked</Badge> : <button className="btn small danger" disabled={busy} onClick={() => run(async () => { await api.del(`/tokens/${t.id}`); await reload(); }, "Revoked")}>Revoke</button>}</td></tr>
@@ -96,7 +96,7 @@ export function ConnectPage() {
 
       <section aria-labelledby="comp-h">
         <h3 id="comp-h">Platform compatibility</h3>
-        <div className="tablewrap"><table className="cmp"><thead><tr><th>Platform</th><th>Skills</th><th>Connector</th><th>Status</th></tr></thead>
+        <div className="tablewrap" tabIndex={0} role="region" aria-label="Table (scrolls sideways on small screens)"><table className="cmp"><thead><tr><th>Platform</th><th>Skills</th><th>Connector</th><th>Status</th></tr></thead>
           <tbody>{data.compatibility.map((c) => <tr key={c.platform}><th scope="row">{c.platform}</th><td>{c.skills}</td><td>{c.connector}</td><td>{c.status}</td></tr>)}</tbody></table></div>
       </section>
     </div>

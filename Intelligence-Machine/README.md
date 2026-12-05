@@ -30,6 +30,7 @@ npm test             # 50 tests: engine, API, MCP with the official client, stdi
 npm run build        # needed before the next two
 npm run test:e2e     # real browser journey, desktop and phone, writes docs/screenshots
 npm run test:a11y    # accessibility smoke test
+npm run test:axe     # axe-core WCAG scan of every page and capability tab
 npm run zip          # clean source ZIP (no node_modules, no secrets)
 ```
 

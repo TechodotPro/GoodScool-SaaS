@@ -29,7 +29,7 @@ export function SettingsPage() {
       <PageHead eyebrow="Privacy, sharing and data" title="Settings" />
 
       <section className="card stack" aria-labelledby="share-h">
-        <h3 id="share-h">Share what you found</h3>
+        <h2 id="share-h" className="h3s">Share what you found</h2>
         <p className="small" style={{ margin: 0 }}>A share preview is a small, anonymous card: your role category and the names of your top opportunity types. You see exactly what is included before it exists. This prototype only creates a local link; nothing is published to the internet.</p>
         {!ready ? <p className="muted small">Finish your interview to create a share preview.</p> : (
           <>
@@ -60,7 +60,7 @@ export function SettingsPage() {
         <h3 id="audit-h">Activity log</h3>
         <p className="muted small">What happened in your workspace. It records actions, never the content of your profile, capabilities or tokens.</p>
         {!audit ? <Loading /> : audit.audit.length === 0 ? <p className="muted">Nothing yet.</p> : (
-          <div className="tablewrap"><table className="cmp"><thead><tr><th>When</th><th>Action</th><th>Detail</th></tr></thead>
+          <div className="tablewrap" tabIndex={0} role="region" aria-label="Table (scrolls sideways on small screens)"><table className="cmp"><thead><tr><th>When</th><th>Action</th><th>Detail</th></tr></thead>
             <tbody>{audit.audit.slice(0, 60).map((a) => <tr key={a.id}><td className="small">{when(a.at)}</td><td className="mono">{a.action}</td><td className="small muted">{Object.entries(a.meta ?? {}).map(([k, v]) => `${k}: ${v}`).join(", ")}</td></tr>)}</tbody></table></div>
         )}
       </section>

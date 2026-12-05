@@ -1,0 +1,206 @@
+[
+ {
+  "label": "desktop",
+  "where": "/ (before demo)",
+  "violations": [],
+  "passes": 46
+ },
+ {
+  "label": "desktop",
+  "where": "/",
+  "violations": [],
+  "passes": 46
+ },
+ {
+  "label": "desktop",
+  "where": "/app/interview",
+  "violations": [],
+  "passes": 36
+ },
+ {
+  "label": "desktop",
+  "where": "/app/profile",
+  "violations": [],
+  "passes": 43
+ },
+ {
+  "label": "desktop",
+  "where": "/app/opportunities",
+  "violations": [],
+  "passes": 44
+ },
+ {
+  "label": "desktop",
+  "where": "/app/capabilities",
+  "violations": [],
+  "passes": 36
+ },
+ {
+  "label": "desktop",
+  "where": "/app/connect",
+  "violations": [],
+  "passes": 45
+ },
+ {
+  "label": "desktop",
+  "where": "/app/plans",
+  "violations": [],
+  "passes": 42
+ },
+ {
+  "label": "desktop",
+  "where": "/app/growth",
+  "violations": [],
+  "passes": 36
+ },
+ {
+  "label": "desktop",
+  "where": "/app/settings",
+  "violations": [],
+  "passes": 45
+ },
+ {
+  "label": "desktop",
+  "where": "capability tab \"Overview\"",
+  "violations": [],
+  "passes": 44
+ },
+ {
+  "label": "desktop",
+  "where": "capability tab \"Edit workflow\"",
+  "violations": [],
+  "passes": 45
+ },
+ {
+  "label": "desktop",
+  "where": "capability tab \"Context\"",
+  "violations": [],
+  "passes": 39
+ },
+ {
+  "label": "desktop",
+  "where": "capability tab \"Export\"",
+  "violations": [],
+  "passes": 40
+ },
+ {
+  "label": "desktop",
+  "where": "capability tab \"Report card\"",
+  "violations": [],
+  "passes": 44
+ },
+ {
+  "label": "desktop",
+  "where": "capability tab \"Improve\"",
+  "violations": [],
+  "passes": 43
+ },
+ {
+  "label": "desktop",
+  "where": "capability tab \"Versions\"",
+  "violations": [],
+  "passes": 39
+ },
+ {
+  "label": "mobile",
+  "where": "/ (before demo)",
+  "violations": [],
+  "passes": 47
+ },
+ {
+  "label": "mobile",
+  "where": "/",
+  "violations": [],
+  "passes": 47
+ },
+ {
+  "label": "mobile",
+  "where": "/app/interview",
+  "violations": [],
+  "passes": 37
+ },
+ {
+  "label": "mobile",
+  "where": "/app/profile",
+  "violations": [],
+  "passes": 44
+ },
+ {
+  "label": "mobile",
+  "where": "/app/opportunities",
+  "violations": [],
+  "passes": 45
+ },
+ {
+  "label": "mobile",
+  "where": "/app/capabilities",
+  "violations": [],
+  "passes": 37
+ },
+ {
+  "label": "mobile",
+  "where": "/app/connect",
+  "violations": [],
+  "passes": 46
+ },
+ {
+  "label": "mobile",
+  "where": "/app/plans",
+  "violations": [],
+  "passes": 43
+ },
+ {
+  "label": "mobile",
+  "where": "/app/growth",
+  "violations": [],
+  "passes": 37
+ },
+ {
+  "label": "mobile",
+  "where": "/app/settings",
+  "violations": [],
+  "passes": 46
+ },
+ {
+  "label": "mobile",
+  "where": "capability tab \"Overview\"",
+  "violations": [],
+  "passes": 44
+ },
+ {
+  "label": "mobile",
+  "where": "capability tab \"Edit workflow\"",
+  "violations": [],
+  "passes": 46
+ },
+ {
+  "label": "mobile",
+  "where": "capability tab \"Context\"",
+  "violations": [],
+  "passes": 40
+ },
+ {
+  "label": "mobile",
+  "where": "capability tab \"Export\"",
+  "violations": [],
+  "passes": 41
+ },
+ {
+  "label": "mobile",
+  "where": "capability tab \"Report card\"",
+  "violations": [],
+  "passes": 45
+ },
+ {
+  "label": "mobile",
+  "where": "capability tab \"Improve\"",
+  "violations": [],
+  "passes": 44
+ },
+ {
+  "label": "mobile",
+  "where": "capability tab \"Versions\"",
+  "violations": [],
+  "passes": 40
+ }
+]

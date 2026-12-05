@@ -32,7 +32,7 @@ export function Landing() {
 
   return (
     <>
-      <div className="banner" role="note"><b>Prototype.</b> Fictional demo businesses. Billing is simulated. Not yet connected to a live Claude account.</div>
+      <aside className="banner" aria-label="Prototype notice"><b>Prototype.</b> Fictional demo businesses. Billing is simulated. Not yet connected to a live Claude account.</aside>
       <header className="topbar">
         <div className="wrap inner">
           <Link to="/" className="brand"><Logo /> Aptly</Link>
@@ -89,8 +89,8 @@ export function Landing() {
           <div className="wrap">
             <h2>Why not just use Claude's own memory, projects or skill creator?</h2>
             <p className="muted" style={{ maxWidth: "70ch" }}>You can, and a prepared user gets a lot from them. This is where we think the gap is, and what we have not proven.</p>
-            <div className="tablewrap"><table className="cmp">
-              <thead><tr><th></th><th>Claude on its own</th><th>With Aptly</th></tr></thead>
+            <div className="tablewrap" tabIndex={0} role="region" aria-label="Table (scrolls sideways on small screens)"><table className="cmp">
+              <thead><tr><th><span className="sr-only">Capability</span></th><th>Claude on its own</th><th>With Aptly</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Knowing what to build</th><td>You decide which workflows deserve a skill.</td><td>An interview and a ranked opportunity map decide, using your hours and pain scores.</td></tr>
                 <tr><th scope="row">Context</th><td>Memory and project files you write and maintain yourself.</td><td>A profile with provenance. Stated, assumed and inferred items are separated. Stale capabilities are flagged.</td></tr>
@@ -129,7 +129,7 @@ export function Landing() {
             <p className="muted">Fictional businesses with a finished profile, so you can see the whole product in a minute.</p>
             <div className="grid three" style={{ marginTop: 16 }}>
               {(meta?.demos ?? []).map((d) => (
-                <button key={d.key} className="card demo-card" onClick={() => demo(d.key)} disabled={busy} aria-label={`Open demo: ${d.label}`}>
+                <button key={d.key} className="card demo-card" onClick={() => demo(d.key)} disabled={busy}>
                   <div className="eyebrow">Demo workspace</div>
                   <h3>{d.label}</h3>
                   <p className="muted small" style={{ marginBottom: 0 }}>{d.tagline}</p>

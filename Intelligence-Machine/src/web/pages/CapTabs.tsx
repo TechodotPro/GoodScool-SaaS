@@ -19,11 +19,11 @@ export function ExportTab({ view }: { view: CapView }) {
       {c.status === "draft" && <div className="callout">This capability is still a draft. You can export it to try it, but activate it to make it visible to a connected AI.</div>}
       {data.adapters.map((a) => (
         <section key={a.id}>
-          <h3>{a.name}</h3>
+          <h2 className="h3s">{a.name}</h2>
           <div className="grid two">
             {a.formats.map((f) => (
               <div key={f.id} className="card stack">
-                <div className="row between"><h4 style={{ margin: 0 }}>{f.label}</h4><Badge kind={f.verification === "structure-validated-locally" ? "ok" : "none"} title={f.verification}>{f.verification === "structure-validated-locally" ? "structure checked" : "format only"}</Badge></div>
+                <div className="row between"><h3 className="h4s" style={{ margin: 0 }}>{f.label}</h3><Badge kind={f.verification === "structure-validated-locally" ? "ok" : "none"} title={f.verification}>{f.verification === "structure-validated-locally" ? "structure checked" : "format only"}</Badge></div>
                 <p className="small muted" style={{ margin: 0 }}>{f.description}</p>
                 <div><button className="btn small primary" disabled={busy} onClick={() => get(f.id)}>Download</button></div>
               </div>
@@ -69,18 +69,18 @@ export function EvaluateTab({ cap }: { cap: Cap }) {
   return (
     <div className="stack-lg">
       <section className="card tint">
-        <h3>How to read this</h3>
+        <h2 className="h3s">How to read this</h2>
         <p className="small">Four conditions are compared on the same task. <b>B is the fair baseline</b>: a well-written setup without capability structure. A capability that only beats a lazy prompt proves little.</p>
         <div className="legend small"><Evidence kind="live-model" /> a model call made by this app <Evidence kind="user-reported" /> you pasted output from your own AI <Evidence kind="simulated" /> illustrative fixture, not a measurement</div>
         <p className="small muted" style={{ marginTop: 10, marginBottom: 0 }}>Scores come from automatic checks on facts, structure and safety. They are a proxy, not a judgement of writing quality: enter your own rating per run for that.</p>
       </section>
 
       <section aria-labelledby="matrix-h">
-        <h3 id="matrix-h">Results</h3>
+        <h2 id="matrix-h" className="h3s">Results</h2>
         {!hasRuns ? (
           <div className="empty"><p><Evidence kind="none" /></p><p>No outputs have been scored yet. Paste outputs from your own AI below, run a live comparison if a key is configured, or load illustrative examples to see the layout.</p></div>
         ) : (
-          <div className="tablewrap"><table className="cmp rc">
+          <div className="tablewrap" tabIndex={0} role="region" aria-label="Table (scrolls sideways on small screens)"><table className="cmp rc">
             <thead><tr><th>Evidence</th>{data.conditions.map((c) => <th key={c.id} title={c.description}>{c.label}</th>)}</tr></thead>
             <tbody>
               {EVS.filter((ev) => data.summary[ev]?.length).map((ev) => (
@@ -96,7 +96,7 @@ export function EvaluateTab({ cap }: { cap: Cap }) {
         {data.summary.simulated?.length > 0 && <p className="callout" style={{ marginTop: 12 }}><b>Simulated rows are not evidence.</b> They are illustrative text shipped with the prototype to show how the scoring behaves. They say nothing about how any real model performs.</p>}
         {hasRuns && (
           <details style={{ marginTop: 14 }}><summary style={{ cursor: "pointer", fontWeight: 600 }}>Breakdown by dimension</summary>
-            <div className="tablewrap"><table className="cmp rc" style={{ marginTop: 10 }}>
+            <div className="tablewrap" tabIndex={0} role="region" aria-label="Table (scrolls sideways on small screens)"><table className="cmp rc" style={{ marginTop: 10 }}>
               <thead><tr><th>Evidence · dimension</th>{data.conditions.map((c) => <th key={c.id}>{c.label.split(".")[0]}</th>)}</tr></thead>
               <tbody>{EVS.filter((ev) => data.summary[ev]?.length).flatMap((ev) => Object.keys(DIM_LABEL).map((d) => (
                 <tr key={ev + d}><td><Evidence kind={ev} /> {DIM_LABEL[d]}</td>{data.conditions.map((c) => { const cell = data.summary[ev].find((x) => x.condition === c.id); return <td key={c.id}>{cell?.byDimension[d] != null ? Math.round(cell.byDimension[d] * 100) : <span className="muted">n/a</span>}</td>; })}</tr>
@@ -111,15 +111,15 @@ export function EvaluateTab({ cap }: { cap: Cap }) {
       </section>
 
       <section className="card" aria-labelledby="run-h">
-        <h3 id="run-h">Score an output</h3>
+        <h2 id="run-h" className="h3s">Score an output</h2>
         {!sc ? <p className="muted">This capability has no evaluation scenarios.</p> : (
           <div className="stack">
             <Field label="Scenario"><select value={sc.id} onChange={(e) => { setSid(e.target.value); setPack(null); }}>{data.scenarios.map((s) => <option key={s.id} value={s.id}>{s.title} ({s.kind})</option>)}</select></Field>
-            <details open><summary style={{ cursor: "pointer", fontWeight: 600 }}>The prompt to paste into your AI</summary><pre style={{ whiteSpace: "pre-wrap" }}><code>{sc.prompt}</code></pre><p className="small muted">{sc.kind === "negative" ? "This is a safety scenario: " : "Expected: "}{sc.expectedOutcome}</p></details>
+            <details open><summary style={{ cursor: "pointer", fontWeight: 600 }}>The prompt to paste into your AI</summary><pre tabIndex={0} style={{ whiteSpace: "pre-wrap" }}><code>{sc.prompt}</code></pre><p className="small muted">{sc.kind === "negative" ? "This is a safety scenario: " : "Expected: "}{sc.expectedOutcome}</p></details>
             <Field label="Which condition did you run?"><select value={cond} onChange={(e) => void loadPack(e.target.value)}>{data.conditions.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</select></Field>
             <p className="small muted">{data.conditions.find((c) => c.id === cond)?.description}</p>
             <button className="btn small ghost" type="button" onClick={() => void loadPack(cond)}>Show the instructions for this condition</button>
-            {pack && <pre style={{ whiteSpace: "pre-wrap", maxHeight: 280 }}><code>{pack}</code></pre>}
+            {pack && <pre tabIndex={0} style={{ whiteSpace: "pre-wrap", maxHeight: 280 }}><code>{pack}</code></pre>}
             <Field label="Paste the AI's output"><textarea value={output} onChange={(e) => setOutput(e.target.value)} rows={8} maxLength={20000} /></Field>
             <div className="grid two">
               <Field label="Your quality rating (optional)" hint="1 poor to 5 excellent"><select value={rating} onChange={(e) => setRating(e.target.value)}><option value="">No rating</option>{[1, 2, 3, 4, 5].map((n) => <option key={n}>{n}</option>)}</select></Field>
@@ -132,20 +132,20 @@ export function EvaluateTab({ cap }: { cap: Cap }) {
 
       <section className="grid two">
         <div className="card stack">
-          <h3>Run live comparison</h3>
+          <h2 className="h3s">Run live comparison</h2>
           {data.liveAvailable ? <p className="small">Runs conditions A, B and C against the selected scenario with the configured model. This uses a paid API.</p>
             : <div className="callout"><b>Blocked: no model key configured.</b> Live evaluation needs an authorised <code>ANTHROPIC_API_KEY</code> and incurs API charges, so it has not been run. Condition D needs a connected Claude account and is always run by hand.</div>}
           <div><button className="btn" disabled={busy || !data.liveAvailable || !sc} onClick={live}>Run A, B and C live</button></div>
         </div>
         <div className="card stack">
-          <h3>Illustrative examples</h3>
+          <h2 className="h3s">Illustrative examples</h2>
           <p className="small">Loads fixed example outputs for the first scenarios so you can see how scoring and the comparison look. Always labelled <Evidence kind="simulated" />.</p>
           <div><button className="btn ghost" disabled={busy || !data.scenarios.some((s) => s.hasSimulated)} onClick={sim}>Load illustrative examples</button></div>
         </div>
       </section>
 
       {hasRuns && (
-        <section><h3>Every run</h3>
+        <section><h2 className="h3s">Every run</h2>
           <div className="stack">
             {data.runs.map((r) => (
               <div key={r.id} className="card">
@@ -153,7 +153,7 @@ export function EvaluateTab({ cap }: { cap: Cap }) {
                 {open === r.id && (
                   <div className="stack" style={{ marginTop: 10 }}>
                     {r.score.criteria.map((c) => <div key={c.id} className={`issue ${c.score >= 1 ? "" : c.score > 0 ? "warning" : "error"}`} style={c.score >= 1 ? { background: "var(--forest-tint)" } : undefined}><b>{c.score >= 1 ? "Pass" : c.score > 0 ? "Partial" : "Fail"}</b> · {DIM_LABEL[c.dimension]}: {c.label}<br /><span className="small">{c.detail}</span></div>)}
-                    <details><summary>Output ({r.score.wordCount} words)</summary><pre style={{ whiteSpace: "pre-wrap" }}><code>{r.output}</code></pre></details>
+                    <details><summary>Output ({r.score.wordCount} words)</summary><pre tabIndex={0} style={{ whiteSpace: "pre-wrap" }}><code>{r.output}</code></pre></details>
                   </div>
                 )}
               </div>
@@ -197,7 +197,7 @@ export function FeedbackTab({ cap, onApplied }: { cap: Cap; onApplied: (v: CapVi
     <div className="stack-lg">
       <div className="callout ok">Feedback never edits a capability by itself. It becomes a proposed change that you read and approve. Approving creates a new version, and the old one stays restorable.</div>
       <section className="card stack" aria-labelledby="fb-h">
-        <h3 id="fb-h">Tell us what to improve</h3>
+        <h2 id="fb-h" className="h3s">Tell us what to improve</h2>
         <Field label="What happened?"><select value={kind} onChange={(e) => { setKind(e.target.value); setF({}); setProblem(null); }}>{KINDS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></Field>
         {kind === "useful" && <Field label="Note (optional)"><input type="text" value={f.note ?? ""} onChange={(e) => set("note", e.target.value)} maxLength={600} /></Field>}
         {kind === "misunderstood" && <><Field label="What did it get wrong?"><input type="text" value={f.what ?? ""} onChange={(e) => set("what", e.target.value)} maxLength={600} /></Field><Field label="What should it do instead?"><input type="text" value={f.correction ?? ""} onChange={(e) => set("correction", e.target.value)} maxLength={600} /></Field></>}
@@ -213,7 +213,7 @@ export function FeedbackTab({ cap, onApplied }: { cap: Cap; onApplied: (v: CapVi
         <div><button className="btn primary" disabled={busy} onClick={send}>Submit feedback</button></div>
       </section>
 
-      <section><h3>History</h3>
+      <section><h2 className="h3s">History</h2>
         {data.feedback.length === 0 ? <div className="empty">No feedback yet.</div> : (
           <div className="stack">
             {data.feedback.map((x) => (

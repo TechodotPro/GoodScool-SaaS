@@ -31,7 +31,7 @@ export function PlansPage() {
       <section className="card">
         <h3>What a capability costs us to generate</h3>
         <p className="small">{data.economics.assumption}</p>
-        <div className="tablewrap"><table className="cmp"><thead><tr><th>Model</th><th>One capability</th><th>Three capabilities</th><th>Three at 10x retries</th></tr></thead>
+        <div className="tablewrap" tabIndex={0} role="region" aria-label="Table (scrolls sideways on small screens)"><table className="cmp"><thead><tr><th>Model</th><th>One capability</th><th>Three capabilities</th><th>Three at 10x retries</th></tr></thead>
           <tbody>{data.economics.rows.map((r) => <tr key={r.model}><td className="mono">{r.model}</td><td>${r.perCapabilityUsd}</td><td>${r.threeCapabilitiesUsd}</td><td>${r.tenXRetriesUsd}</td></tr>)}</tbody></table></div>
         <p className="small muted" style={{ marginBottom: 0 }}>{data.economics.note}</p>
       </section>

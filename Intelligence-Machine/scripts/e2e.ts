@@ -146,7 +146,7 @@ async function journey(browser: Browser, kind: "desktop" | "mobile") {
   await page.getByRole("button", { name: "Generate capability" }).first().click();
   await page.getByText(/plan includes 1 capability/).waitFor({ timeout: 8000 });
   check(tag("free plan blocks a 2nd capability with upgrade prompt"), true);
-  const capUrl = await (async () => { await page.getByRole("navigation", { name: "Workspace" }).getByRole("link", { name: "My AI capabilities" }).click(); await page.locator("article h3 a").first().click(); await page.getByRole("tab", { name: "Overview" }).waitFor(); return page.url(); })();
+  const capUrl = await (async () => { await page.getByRole("navigation", { name: "Workspace" }).getByRole("link", { name: "My AI capabilities" }).click(); await page.locator("article h2 a").first().click(); await page.getByRole("tab", { name: "Overview" }).waitFor(); return page.url(); })();
 
   // activate
   await page.getByRole("button", { name: "Activate" }).click();
@@ -258,7 +258,7 @@ async function journey(browser: Browser, kind: "desktop" | "mobile") {
 
   // ---- demo workspaces
   await page.goto(BASE);
-  await page.getByRole("button", { name: "Open demo: Greenline Garden Co." }).click();
+  await page.getByRole("button", { name: /Greenline Garden Co\./ }).click();
   await page.waitForURL(/#\/app\/capabilities/);
   await page.getByRole("heading", { name: "My AI capabilities" }).waitFor();
   await shot("17-demo-landscaping-dashboard");

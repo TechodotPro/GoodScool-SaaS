@@ -11,6 +11,8 @@ Run date: 2026-12-05. Environment: Linux container, Node 22, Chromium via Playwr
 | Production build | `npm run build` | Succeeds. JS 322 kB (94 kB gzip), CSS 28 kB |
 | Browser journey, desktop and phone | `npm run test:e2e` | **73 of 73 checks passed** |
 | Accessibility smoke | `npm run test:a11y` | All passed (see limits below) |
+| axe-core scan (WCAG 2.x A and AA plus best-practice rules) | `npm run test:axe` | **0 violations across 34 page states** (9 pages plus the 7 capability tabs, desktop and phone). First run found 39; all fixed. Raw output in `docs/axe-results.json`. |
+| Dependency audit | `npm audit` | 0 vulnerabilities |
 | Clean install from the ZIP | `npm ci`, `npm run build`, `npm test` in an empty directory | 0 vulnerabilities, build ok, 49 of 49 tests at that time (the stdio test was added afterwards) |
 | Dev mode | `vite` proxying to the API | `/api/health` through the Vite proxy returned ok; page served |
 | Live security probes | curl against the production server | See below |
@@ -41,6 +43,7 @@ Run twice, on a 1280 px desktop and an iPhone 13 profile, against the production
 |---|---|---|
 | Content-Security-Policy blocked the fonts. Vite inlines small fonts as data URIs and the policy had no `font-src`. Production would have silently fallen back to system fonts. | Console errors in the production run | Added `font-src 'self' data:` |
 | Header overflowed horizontally on a narrow phone once the plan badge got longer ("implementation plan") | Overflow check failed on the Connect page at 390 px | Header wraps |
+| axe-core found 39 issues the hand-written smoke test missed: prototype banner outside any landmark, skipped heading levels (h1 to h3) on seven pages and every capability tab, empty table header cells, demo cards whose accessible name did not contain the visible text, horizontally scrollable tables and code blocks not reachable by keyboard | `npm run test:axe` | Banner is an `aside` landmark, headings renumbered, header cells labelled, aria-label removed from demo cards, scroll regions focusable |
 | Interview and the completed-interview screen had no `h1` | Accessibility smoke | Question title is now the `h1` |
 | Amber text on its tint failed WCAG AA contrast (3.7 to 3.85 against a 4.5 requirement for small text) | Computed contrast ratios | Added a darker `--amber-ink` (5.7) for text |
 
@@ -64,7 +67,7 @@ Also found earlier by tests and fixed: operator route shadowed by the auth middl
 
 Covered by automated tests: tenant isolation by guessing ids (API and MCP), revoked tokens, scope enforcement on `submit_feedback`, audit log holding no arguments or content, exports containing no secrets or unconfirmed assumptions, prompt-injection and secret strings rejected by the validator, the live-generation path never echoing the key or the response body.
 
-**Not done:** third-party penetration test, dependency audit beyond `npm ci` reporting 0 vulnerabilities, fuzzing, load testing, TLS and HSTS (no TLS in the prototype), review of SQLite file permissions. We make no claim of certification or absolute security.
+**Not done:** third-party penetration test (`npm audit` reports 0 known vulnerabilities, which is not a substitute), fuzzing, load testing, TLS and HSTS (no TLS in the prototype), review of SQLite file permissions. We make no claim of certification or absolute security.
 
 ## Accessibility
 
@@ -72,7 +75,9 @@ Executed: `scripts/a11y-smoke.ts` on nine pages at two sizes. Each page has exac
 
 Contrast ratios computed by formula for the main colour pairs: body text 16.9, muted text 5.1, link 9.0, primary button 9.9, badge text 5.7 to 8.3 after the amber fix.
 
-**Not done:** axe-core or another full automated audit, screen-reader testing (VoiceOver, NVDA), zoom to 400%, forced-colours mode, a check of every state of every page. The smoke test is not a WCAG conformance claim.
+Executed after the smoke test: an axe-core scan (`scripts/axe-audit.ts`) of nine pages and seven capability tabs at both sizes with the wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice rule sets. Automated rules detect only part of the WCAG criteria, so zero violations is not a conformance claim.
+
+**Not done:** screen-reader testing (VoiceOver, NVDA), zoom to 400%, forced-colours mode, a check of every state of every page. The smoke test is not a WCAG conformance claim.
 
 ## Visual review
 

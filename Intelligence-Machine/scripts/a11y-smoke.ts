@@ -26,7 +26,7 @@ async function main() {
     const ctx = await browser.newContext(opts);
     const page = await ctx.newPage();
     await page.goto(BASE);
-    await page.getByRole("button", { name: "Open demo: Harbor & Pine Studio" }).click();
+    await page.getByRole("button", { name: /Harbor & Pine Studio/ }).click();
     await page.waitForURL(/#\/app/);
     for (const path of PAGES) {
       await page.goto(`${BASE}/#${path}`);

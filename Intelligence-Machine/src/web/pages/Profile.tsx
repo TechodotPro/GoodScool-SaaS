@@ -36,7 +36,7 @@ export function ProfilePage() {
       </PageHead>
 
       <section className="card" aria-labelledby="core-h">
-        <div className="row between"><h3 id="core-h">Role and business <span className="basis stated">stated</span></h3><button className="btn small ghost" onClick={() => setEditCore(true)}>Edit</button></div>
+        <div className="row between"><h2 id="core-h" className="h3s">Role and business <span className="basis stated">stated</span></h2><button className="btn small ghost" onClick={() => setEditCore(true)}>Edit</button></div>
         <dl className="kv">
           <dt>Role</dt><dd>{p.role || <span className="muted">Not provided</span>}</dd>
           <dt>Business</dt><dd>{p.business || <span className="muted">Not provided</span>}</dd>
