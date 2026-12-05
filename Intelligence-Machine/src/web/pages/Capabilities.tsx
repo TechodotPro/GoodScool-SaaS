@@ -179,7 +179,7 @@ function EditTab({ view, onSaved }: { view: CapView; onSaved: (v: CapView) => vo
       <p className="muted">Edits create a new version, change the review status to "user edited" and are checked by the same validator before saving. Your previous version stays in the Versions tab.</p>
       <Field label="Name"><input type="text" value={name} onChange={(e) => setName(e.target.value)} maxLength={120} /></Field>
       <Field label="Description" hint="This is what the AI reads to decide when to use the skill. Keep it under 200 characters and say when it applies."><textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} maxLength={1024} /></Field>
-      <div className="small muted" style={{ marginTop: -12 }}>{description.length} characters {description.length > 200 && <b style={{ color: "var(--amber)" }}>(over 200: it will be shortened in the exported skill header)</b>}</div>
+      <div className="small muted" style={{ marginTop: -12 }}>{description.length} characters {description.length > 200 && <b style={{ color: "var(--amber-ink)" }}>(over 200: it will be shortened in the exported skill header)</b>}</div>
       <section>
         <h3>Workflow steps</h3>
         <ol className="wf">

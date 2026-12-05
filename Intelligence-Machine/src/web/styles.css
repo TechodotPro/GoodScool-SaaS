@@ -15,6 +15,7 @@
   --forest-2: #2b6a58;
   --forest-tint: #e3eee9;
   --amber: #b4690e;
+  --amber-ink: #8a5008;
   --amber-tint: #fbefd9;
   --blue: #1f4e9c;
   --blue-tint: #e4ecf8;
@@ -110,12 +111,12 @@ input:focus, textarea:focus, select:focus { outline: 3px solid var(--amber); out
   padding: 3px 9px; border-radius: 999px; border: 1px solid; white-space: nowrap; font-weight: 500; line-height: 1.5;
 }
 .badge.real { background: var(--forest-tint); color: var(--forest); border-color: #a9c8bc; }
-.badge.sim { background: transparent; color: var(--amber); border-color: var(--amber); border-style: dashed; }
+.badge.sim { background: transparent; color: var(--amber-ink); border-color: var(--amber); border-style: dashed; }
 .badge.user { background: var(--blue-tint); color: var(--blue); border-color: #b3c6e6; }
 .badge.none { background: var(--grey-tint); color: var(--ink-3); border-color: var(--line-2); }
 .badge.bad { background: var(--red-tint); color: var(--red); border-color: #dba9a4; }
 .badge.ok { background: var(--forest-tint); color: var(--forest); border-color: #a9c8bc; }
-.badge.warn { background: var(--amber-tint); color: var(--amber); border-color: #e8cf9e; }
+.badge.warn { background: var(--amber-tint); color: var(--amber-ink); border-color: #e8cf9e; }
 .badge.proto { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
 /* ---------- layout ---------- */
@@ -170,7 +171,7 @@ table.cmp tr:last-child td { border-bottom: 0; }
 .progress { height: 6px; background: var(--paper-2); border-radius: 99px; overflow: hidden; }
 .progress > i { display: block; height: 100%; background: var(--forest); transition: width 0.3s ease; }
 .qcard { padding: clamp(18px, 4vw, 32px); }
-.qcard h2 { margin-bottom: 0.3em; }
+.qcard h1, .qcard h2 { margin-bottom: 0.3em; }
 .why { font-size: 0.9rem; color: var(--ink-3); border-left: 3px solid var(--line-2); padding-left: 12px; margin-bottom: 20px; }
 .insight { background: var(--forest-tint); border: 1px solid #bcd4ca; border-radius: 8px; padding: 10px 14px; font-size: 0.92rem; }
 .taskpick { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
@@ -189,7 +190,7 @@ table.cmp tr:last-child td { border-bottom: 0; }
 .stmt.dismissed .txt { text-decoration: line-through; color: var(--ink-3); }
 .basis { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; border-radius: 4px; margin-right: 8px; }
 .basis.stated { background: var(--forest-tint); color: var(--forest); }
-.basis.assumed { background: var(--amber-tint); color: var(--amber); }
+.basis.assumed { background: var(--amber-tint); color: var(--amber-ink); }
 .basis.inferred { background: var(--blue-tint); color: var(--blue); }
 
 /* ---------- opportunities ---------- */

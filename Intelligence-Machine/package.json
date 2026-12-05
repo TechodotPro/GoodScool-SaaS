@@ -17,6 +17,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "tsx scripts/e2e.ts",
+    "test:a11y": "tsx scripts/a11y-smoke.ts",
     "seed": "tsx scripts/seed.ts",
     "mcp:stdio": "tsx src/mcp/stdio.ts",
     "zip": "bash scripts/make-zip.sh"

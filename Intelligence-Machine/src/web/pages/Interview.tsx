@@ -33,7 +33,7 @@ export function InterviewPage() {
   if (st.status === "ready") {
     return (
       <div className="card stack" style={{ maxWidth: 640 }}>
-        <h2>Your interview is complete</h2>
+        <h1 style={{ fontSize: "clamp(1.5rem, 3vw, 2.15rem)" }}>Your interview is complete</h1>
         <p className="muted">You can edit everything on your profile. Starting over replaces your profile and deletes any capabilities built on it.</p>
         <div className="row">
           <button className="btn primary" onClick={() => go("/app/profile")}>Open my profile</button>
@@ -59,7 +59,7 @@ export function InterviewPage() {
         <div className="progress" role="progressbar" aria-valuenow={pctDone} aria-valuemin={0} aria-valuemax={100} aria-label="Interview progress"><i style={{ width: `${pctDone}%` }} /></div>
       </div>
       <section className="card raised qcard" aria-labelledby="q-title">
-        <h2 id="q-title" ref={head} tabIndex={-1} style={{ outline: "none" }}>{step.prompt}</h2>
+        <h1 id="q-title" ref={head} tabIndex={-1} style={{ outline: "none", fontSize: "clamp(1.5rem, 3vw, 2.15rem)" }}>{step.prompt}</h1>
         <p className="why"><b>Why we ask:</b> {step.why}{step.sensitive ? " This one can be sensitive. Share only what you are comfortable with." : ""}</p>
         <StepForm key={step.id} step={step} meta={meta} busy={busy} onSubmit={submit} />
       </section>
