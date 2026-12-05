@@ -19,6 +19,7 @@
     "test:e2e": "tsx scripts/e2e.ts",
     "test:a11y": "tsx scripts/a11y-smoke.ts",
     "test:axe": "tsx scripts/axe-audit.ts",
+    "live-check": "tsx scripts/live-check.ts",
     "seed": "tsx scripts/seed.ts",
     "mcp:stdio": "tsx src/mcp/stdio.ts",
     "zip": "bash scripts/make-zip.sh"

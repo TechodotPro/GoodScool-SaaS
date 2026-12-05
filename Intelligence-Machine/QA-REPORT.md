@@ -87,7 +87,7 @@ Screenshots were reviewed by eye for the landing page, interview (mobile), oppor
 
 | Item | Status | Reason |
 |---|---|---|
-| Live-model generation | BLOCKED | Needs an authorised `ANTHROPIC_API_KEY` and incurs charges. Only a mocked-HTTP test ran. |
+| Live-model generation | BLOCKED (`npm run live-check` is ready; typechecked, guards tested, never run against the API) | Needs an authorised `ANTHROPIC_API_KEY` and incurs charges. Only a mocked-HTTP test ran. |
 | Live-model evaluation | BLOCKED | Same. |
 | MCP over public HTTPS | BLOCKED | No public host or domain. Needs approval. |
 | Real Claude account connection | BLOCKED | Depends on the item above. |

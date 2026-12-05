@@ -31,6 +31,7 @@ npm run build        # needed before the next two
 npm run test:e2e     # real browser journey, desktop and phone, writes docs/screenshots
 npm run test:a11y    # accessibility smoke test
 npm run test:axe     # axe-core WCAG scan of every page and capability tab
+npm run live-check   # needs ANTHROPIC_API_KEY and APTLY_CONFIRM_SPEND=yes; paid calls; NOT run yet
 npm run zip          # clean source ZIP (no node_modules, no secrets)
 ```
 

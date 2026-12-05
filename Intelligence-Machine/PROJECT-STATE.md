@@ -62,7 +62,7 @@ Template output is never shown as AI output. Every score has an evidence label. 
 
 Ordered by what unblocks the most:
 
-1. **One authorised live run.** Add an API key, generate and evaluate with a real model for at least one profession, read the output, fix the prompts. This turns the biggest untested claim into a known quantity. Costs cents.
+1. **One authorised live run.** `ANTHROPIC_API_KEY=... APTLY_CONFIRM_SPEND=yes npm run live-check` generates one capability with a real model and scores one scenario under conditions A, B and C, then writes `docs/live-check-report.md` to read. The script typechecks and its refusal guards were exercised, but it has never run against the real API, so expect to fix something. Read the output, fix the prompts. This turns the biggest untested claim into a known quantity. Check the provider price list first; the call count is four.
 2. **Customer discovery.** Ten agency owners with the script in the playbook. Do not build more until this answers H1 and H2.
 3. **Public hosting on HTTPS**, then test the custom connector in a real Claude account with a header token. Decide the hosting provider and domain (needs approval and spend).
 4. **Real identity.** Email login or OAuth sign-in and account recovery.
