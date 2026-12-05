@@ -2,7 +2,7 @@
 # Builds a clean source ZIP from git-tracked files only: no node_modules, no dist, no .env, no databases.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-OUT="${1:-../aptly-intelligence-machine-source.zip}"
+OUT="${1:-aptly-intelligence-machine-source.zip}"
 rm -f "$OUT"
 git ls-files -z | grep -zvE '^(docs/screenshots/mobile-|\.env$|.*\.db$)' | xargs -0 zip -q "$OUT"
 # Safety net: refuse to ship anything that looks like a secret.
